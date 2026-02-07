@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyFlow AI - Smart adaptive study planning system with personalized schedules">
+    <title>StudyFlow AI - Smart Adaptive Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">StudyFlow</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="subjects">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    <span>Subjects</span>
+                </a>
+                <a href="#" class="nav-item" data-view="schedule">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Schedule</span>
+                </a>
+                <a href="#" class="nav-item" data-view="analytics">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M12 1v4m0 14v4m-7-11H1m22 0h-4M4.2 4.2l2.8 2.8m10 10l2.8 2.8M4.2 19.8l2.8-2.8m10-10l2.8-2.8"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">S</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Student</span>
+                        <span class="user-status">Learning Mode Active</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <div class="page-title">
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <p class="page-subtitle" id="pageSubtitle">Welcome back! Here's your study overview</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                            <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <input type="text" placeholder="Search subjects, tasks..." id="searchInput">
+                    </div>
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M18 8A6 6 0 106 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </button>
+                    <button class="generate-btn" id="generateScheduleBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <span>Generate Schedule</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Views -->
+            <div class="content-wrapper">
+                <!-- Dashboard View -->
+                <section class="view active" id="dashboardView">
+                    <div class="stats-grid">
+                        <div class="stat-card gradient-purple">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" />
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg></div>
+                            <div class="stat-content"><span class="stat-value" id="totalSubjects">0</span><span
+                                    class="stat-label">Active Subjects</span></div>
+                            <div class="stat-trend up"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-card gradient-blue">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg></div>
+                            <div class="stat-content"><span class="stat-value" id="totalHours">0h</span><span
+                                    class="stat-label">Study Hours Today</span></div>
+                            <div class="stat-trend up"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-card gradient-green">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                    <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                            <div class="stat-content"><span class="stat-value" id="tasksCompleted">0</span><span
+                                    class="stat-label">Tasks Completed</span></div>
+                            <div class="stat-trend up"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg></div>
+                        </div>
+                        <div class="stat-card gradient-orange">
+                            <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg></div>
+                            <div class="stat-content"><span class="stat-value" id="cognitiveLoad">Low</span><span
+                                    class="stat-label">Current Load</span></div>
+                            <div class="stat-trend neutral"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card today-schedule">
+                            <div class="card-header">
+                                <h2>Today's Study Plan</h2><span class="date-badge" id="todayDate"></span>
+                            </div>
+                            <div class="timeline" id="todayTimeline">
+                                <div class="empty-state">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor"
+                                            stroke-width="2" />
+                                        <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <p>No study sessions scheduled for today</p>
+                                    <button class="btn-secondary" onclick="app.showAddSubjectModal()">Add Your First
+                                        Subject</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card upcoming-deadlines">
+                            <div class="card-header">
+                                <h2>Upcoming Deadlines</h2>
+                                <button class="btn-icon" onclick="app.showAddSubjectModal()"><svg viewBox="0 0 24 24"
+                                        fill="none">
+                                        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg></button>
+                            </div>
+                            <div class="deadlines-list" id="deadlinesList">
+                                <div class="empty-state"><svg viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <p>No upcoming deadlines</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card cognitive-chart">
+                            <div class="card-header">
+                                <h2>Weekly Cognitive Load</h2>
+                                <div class="chart-legend"><span class="legend-item"><span
+                                            class="dot low"></span>Low</span><span class="legend-item"><span
+                                            class="dot medium"></span>Medium</span><span class="legend-item"><span
+                                            class="dot high"></span>High</span></div>
+                            </div>
+                            <div class="chart-container"><canvas id="cognitiveChart"></canvas></div>
+                        </div>
+
+                        <div class="card learning-progress">
+                            <div class="card-header">
+                                <h2>Learning Progress</h2><select class="filter-select" id="progressFilter">
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="all">All Time</option>
+                                </select>
+                            </div>
+                            <div class="progress-list" id="progressList">
+                                <div class="empty-state"><svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <p>Add subjects to track progress</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Subjects View -->
+                <section class="view" id="subjectsView">
+                    <div class="view-header">
+                        <div class="view-actions"><button class="btn-primary" onclick="app.showAddSubjectModal()"><svg
+                                    viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>Add Subject</button></div>
+                    </div>
+                    <div class="subjects-grid" id="subjectsGrid">
+                        <div class="empty-state large">
+                            <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" />
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg></div>
+                            <h3>No Subjects Added Yet</h3>
+                            <p>Start by adding your first subject to create a personalized study plan</p><button
+                                class="btn-primary" onclick="app.showAddSubjectModal()">Add Your First Subject</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Schedule View -->
+                <section class="view" id="scheduleView">
+                    <div class="schedule-container">
+                        <div class="schedule-header">
+                            <div class="schedule-nav"><button class="btn-icon" id="prevWeek"><svg viewBox="0 0 24 24"
+                                        fill="none">
+                                        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg></button>
+                                <h3 id="currentWeekLabel">Week of Feb 7, 2026</h3><button class="btn-icon"
+                                    id="nextWeek"><svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg></button>
+                            </div>
+                            <div class="schedule-actions"><button class="btn-secondary"
+                                    id="todayBtn">Today</button><button class="btn-primary" id="autoScheduleBtn"><svg
+                                        viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                    </svg>Auto-Schedule</button></div>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </div>
+                </section>
+
+                <!-- Analytics View -->
+                <section class="view" id="analyticsView">
+                    <div class="analytics-grid">
+                        <div class="card analytics-overview">
+                            <div class="card-header">
+                                <h2>Study Analytics Overview</h2><select class="filter-select" id="analyticsTimeRange">
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="quarter">Last 3 Months</option>
+                                </select>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="analytics-stat"><span class="analytics-value"
+                                        id="totalStudyHours">0</span><span class="analytics-label">Total Study
+                                        Hours</span></div>
+                                <div class="analytics-stat"><span class="analytics-value"
+                                        id="avgSessionLength">0m</span><span class="analytics-label">Avg Session
+                                        Length</span></div>
+                                <div class="analytics-stat"><span class="analytics-value"
+                                        id="completionRate">0%</span><span class="analytics-label">Completion
+                                        Rate</span></div>
+                                <div class="analytics-stat"><span class="analytics-value" id="streakDays">0</span><span
+                                        class="analytics-label">Day Streak</span></div>
+                            </div>
+                        </div>
+                        <div class="card study-distribution">
+                            <div class="card-header">
+                                <h2>Study Time Distribution</h2>
+                            </div>
+                            <div class="chart-container"><canvas id="distributionChart"></canvas></div>
+                        </div>
+                        <div class="card productivity-heatmap">
+                            <div class="card-header">
+                                <h2>Productivity Heatmap</h2>
+                            </div>
+                            <div class="heatmap-container" id="heatmapContainer"></div>
+                        </div>
+                        <div class="card difficulty-analysis">
+                            <div class="card-header">
+                                <h2>Subject Difficulty Analysis</h2>
+                            </div>
+                            <div class="difficulty-bars" id="difficultyBars">
+                                <div class="empty-state">
+                                    <p>Add subjects to see difficulty analysis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings View -->
+                <section class="view" id="settingsView">
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h2>Profile Settings</h2>
+                            <div class="settings-group">
+                                <div class="setting-item"><label>Your Name</label><input type="text" id="settingsName"
+                                        placeholder="Enter your name"></div>
+                                <div class="setting-item"><label>Learning Pace</label><select id="settingsLearningPace">
+                                        <option value="slow">Slow - I like to take my time</option>
+                                        <option value="moderate" selected>Moderate - Balanced approach</option>
+                                        <option value="fast">Fast - Quick learner</option>
+                                        <option value="intensive">Intensive - Maximum productivity</option>
+                                    </select></div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Study Preferences</h2>
+                            <div class="settings-group">
+                                <div class="setting-item"><label>Preferred Session Length</label><select
+                                        id="settingsSessionLength">
+                                        <option value="25">25 minutes (Pomodoro)</option>
+                                        <option value="45" selected>45 minutes</option>
+                                        <option value="60">60 minutes</option>
+                                        <option value="90">90 minutes (Deep work)</option>
+                                    </select></div>
+                                <div class="setting-item"><label>Break Duration</label><select
+                                        id="settingsBreakDuration">
+                                        <option value="5">5 minutes</option>
+                                        <option value="10" selected>10 minutes</option>
+                                        <option value="15">15 minutes</option>
+                                        <option value="20">20 minutes</option>
+                                    </select></div>
+                                <div class="setting-item"><label>Daily Study Goal (hours)</label><input type="number"
+                                        id="settingsDailyGoal" min="1" max="12" value="4"></div>
+                                <div class="setting-item"><label>Study Start Time</label><input type="time"
+                                        id="settingsStartTime" value="09:00"></div>
+                                <div class="setting-item"><label>Study End Time</label><input type="time"
+                                        id="settingsEndTime" value="21:00"></div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Cognitive Load Management</h2>
+                            <div class="settings-group">
+                                <div class="setting-item toggle-item">
+                                    <div><label>Smart Scheduling</label>
+                                        <p class="setting-description">Automatically balance difficult and easy subjects
+                                        </p>
+                                    </div><label class="toggle"><input type="checkbox" id="settingsSmartSchedule"
+                                            checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <div><label>Fatigue Detection</label>
+                                        <p class="setting-description">Suggest breaks when cognitive load is high</p>
+                                    </div><label class="toggle"><input type="checkbox" id="settingsFatigueDetection"
+                                            checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <div><label>Spaced Repetition</label>
+                                        <p class="setting-description">Optimize review sessions based on forgetting
+                                            curves</p>
+                                    </div><label class="toggle"><input type="checkbox" id="settingsSpacedRepetition"
+                                            checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="setting-item"><label>Maximum Daily Cognitive Load</label>
+                                    <div class="slider-container"><input type="range" id="settingsMaxLoad" min="1"
+                                            max="10" value="7"><span class="slider-value" id="maxLoadValue">7</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Notifications</h2>
+                            <div class="settings-group">
+                                <div class="setting-item toggle-item">
+                                    <div><label>Study Reminders</label>
+                                        <p class="setting-description">Get notified before scheduled sessions</p>
+                                    </div><label class="toggle"><input type="checkbox" id="settingsReminders"
+                                            checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="setting-item toggle-item">
+                                    <div><label>Deadline Alerts</label>
+                                        <p class="setting-description">Alerts for approaching deadlines</p>
+                                    </div><label class="toggle"><input type="checkbox" id="settingsDeadlineAlerts"
+                                            checked><span class="toggle-slider"></span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-actions"><button class="btn-secondary" onclick="app.resetSettings()">Reset
+                                to Defaults</button><button class="btn-primary" onclick="app.saveSettings()">Save
+                                Settings</button></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Subject Modal -->
+    <div class="modal-overlay" id="subjectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Subject</h2><button class="btn-icon modal-close"
+                    onclick="app.closeModal('subjectModal')"><svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg></button>
+            </div>
+            <form id="subjectForm" class="modal-body">
+                <input type="hidden" id="subjectId">
+                <div class="form-group"><label for="subjectName">Subject Name *</label><input type="text"
+                        id="subjectName" placeholder="e.g., Advanced Mathematics" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="subjectDifficulty">Difficulty Level *</label><select
+                            id="subjectDifficulty" required>
+                            <option value="">Select difficulty</option>
+                            <option value="1">Very Easy (1)</option>
+                            <option value="2">Easy (2)</option>
+                            <option value="3">Moderate (3)</option>
+                            <option value="4">Challenging (4)</option>
+                            <option value="5">Very Hard (5)</option>
+                        </select></div>
+                    <div class="form-group"><label for="subjectPriority">Priority *</label><select id="subjectPriority"
+                            required>
+                            <option value="">Select priority</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="subjectDeadline">Deadline *</label><input type="date"
+                            id="subjectDeadline" required></div>
+                    <div class="form-group"><label for="subjectEstimatedHours">Estimated Hours *</label><input
+                            type="number" id="subjectEstimatedHours" min="1" max="500" placeholder="Total hours needed"
+                            required></div>
+                </div>
+                <div class="form-group">
+                    <label>Color Theme</label>
+                    <div class="color-picker" id="colorPicker">
+                        <button type="button" class="color-option selected" data-color="#6366f1"
+                            style="background:#6366f1"></button>
+                        <button type="button" class="color-option" data-color="#8b5cf6"
+                            style="background:#8b5cf6"></button>
+                        <button type="button" class="color-option" data-color="#ec4899"
+                            style="background:#ec4899"></button>
+                        <button type="button" class="color-option" data-color="#f43f5e"
+                            style="background:#f43f5e"></button>
+                        <button type="button" class="color-option" data-color="#f97316"
+                            style="background:#f97316"></button>
+                        <button type="button" class="color-option" data-color="#eab308"
+                            style="background:#eab308"></button>
+                        <button type="button" class="color-option" data-color="#22c55e"
+                            style="background:#22c55e"></button>
+                        <button type="button" class="color-option" data-color="#14b8a6"
+                            style="background:#14b8a6"></button>
+                        <button type="button" class="color-option" data-color="#0ea5e9"
+                            style="background:#0ea5e9"></button>
+                        <button type="button" class="color-option" data-color="#64748b"
+                            style="background:#64748b"></button>
+                    </div>
+                </div>
+                <div class="form-group"><label for="subjectNotes">Notes (Optional)</label><textarea id="subjectNotes"
+                        placeholder="Any additional notes..." rows="3"></textarea></div>
+                <div class="form-group">
+                    <label>Topics/Chapters (Optional)</label>
+                    <div class="topics-container" id="topicsContainer">
+                        <div class="topic-input-row"><input type="text" class="topic-input"
+                                placeholder="Add a topic..."><button type="button" class="btn-icon add-topic"
+                                onclick="app.addTopicField()"><svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg></button></div>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer"><button type="button" class="btn-secondary"
+                    onclick="app.closeModal('subjectModal')">Cancel</button><button type="submit" class="btn-primary"
+                    form="subjectForm">Save Subject</button></div>
+        </div>
+    </div>
+
+    <!-- Schedule Generated Modal -->
+    <div class="modal-overlay" id="scheduleModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2>Schedule Generated!</h2><button class="btn-icon modal-close"
+                    onclick="app.closeModal('scheduleModal')"><svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-preview" id="schedulePreview"></div>
+            </div>
+            <div class="modal-footer"><button class="btn-secondary" onclick="app.regenerateSchedule()"><svg
+                        viewBox="0 0 24 24" fill="none">
+                        <path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" />
+                    </svg>Regenerate</button><button class="btn-primary" onclick="app.acceptSchedule()">Accept
+                    Schedule</button></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="planner.js"></script>
+</body>
+
+</html>
