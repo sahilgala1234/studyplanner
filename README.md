@@ -1,7 +1,24 @@
-# StudyFlow AI - Smart Adaptive Study Planner
+# 📚 StudyFlow AI - Smart Adaptive Study Planner
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+<div align="center">
+
+![Version](https://img.shields.io/badge/version-1.0.0-6366f1?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+### 🧠 AI-Powered Study Planning with Cognitive Load Management
+
+*Generate personalized study schedules based on subject difficulty, deadlines, learning pace, and mental fatigue prevention*
+
+---
+
+<img src="https://raw.githubusercontent.com/sahilgala1234/studyplanner/main/preview.png" alt="StudyFlow AI Preview" width="800">
+
+</div>
+
+---
 
 A sophisticated, AI-powered study planning system that generates personalized study schedules based on subject difficulty, deadlines, learning pace, and cognitive load management.
 
